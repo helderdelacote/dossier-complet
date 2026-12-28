@@ -22,12 +22,12 @@ inventés.
 - Savoir en une question quels dossiers sont incomplets, urgents ou à confier à une personne.
 - Préparer une relance polie qui nomme les bonnes pièces et la bonne date.
 - Lire une réponse libre (« je l'envoie vendredi », « un passeport suffit ? ») et proposer la suite.
-- Garder une trace : qui a accepté quoi, et quand.
+- Garder une trace : quel texte a été accepté, et quand.
 
 ## Comment ça marche
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Assistant] -->|demande| R{Règles<br/>du code}
   R -->|attendre| J[(Journal<br/>SQLite)]
   R -->|écrire| M[Modèle<br/>rédige]
