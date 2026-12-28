@@ -47,6 +47,15 @@ def _classer(dossier_id: str) -> str:
     return "Cas classé. Les règles décident de nouveau de la suite."
 
 
+def _lister() -> str:
+    service = get_service()
+    lignes = [f"{'DOSSIER':<9}{'PERSONNE':<10}{'MANQUE':<8}{'SUITE':<10}POURQUOI"]
+    for dossier in service.base.dossiers():
+        decision = service.decision(dossier)
+        lignes.append(f"{dossier.id:<9}{dossier.prenom:<10}{len(dossier.manquantes):<8}{decision.action.value:<10}{decision.motif}")
+    return "\n".join(lignes)
+
+
 def main() -> None:
     parseur = argparse.ArgumentParser(prog="dossier-complet", description="Serveur MCP de suivi des pièces manquantes.")
     commandes = parseur.add_subparsers(dest="commande")
@@ -54,6 +63,7 @@ def main() -> None:
     serveur.add_argument("--transport", choices=["stdio", "http"], default="stdio")
     serveur.add_argument("--hote", default="127.0.0.1")
     serveur.add_argument("--port", type=int, default=8000)
+    commandes.add_parser("lister", help="montrer chaque dossier et la suite décidée par les règles")
     accord = commandes.add_parser("approuver", help="relire un brouillon et accepter son envoi simulé")
     accord.add_argument("brouillon", type=int)
     pieces = commandes.add_parser("confirmer", help="marquer des pièces comme reçues")
@@ -63,7 +73,9 @@ def main() -> None:
     cas.add_argument("dossier")
     args = parseur.parse_args()
     try:
-        if args.commande == "approuver":
+        if args.commande == "lister":
+            print(_lister())
+        elif args.commande == "approuver":
             print(_approuver(args.brouillon))
         elif args.commande == "confirmer":
             print(_confirmer(args.dossier, args.pieces))

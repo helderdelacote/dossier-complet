@@ -50,7 +50,9 @@ cp .env.sample .env
 uv run dossier-complet
 ```
 
-La dernière commande lance le serveur, qui attend un assistant : c'est normal que rien d'autre ne se passe. `Ctrl+C` l'arrête.
+Pour voir tout de suite ce que décident les règles, sans assistant : `uv run dossier-complet lister`.
+
+La dernière commande du bloc lance le serveur, qui attend un assistant : c'est normal que rien d'autre ne se passe. `Ctrl+C` l'arrête.
 En général, on ne la tape pas : l'assistant lance le serveur lui-même.
 
 ## Réglages
@@ -124,7 +126,7 @@ Ensuite, choisir le prompt **traiter_les_relances**, ou demander : « Quels doss
 4. **Ressources MCP.** `dossier://regles`, `dossier://catalogue`, `dossier://journal` et `dossier://dossiers/{dossier_id}`.
 5. **Base de données.** SQLite garde dossiers, brouillons, accords et journal. `docker-compose.yml` la conserve dans un volume.
 6. **Évaluation.** 25 réponses inventées, des contrôles par le code et un modèle juge, lui-même testé avec 5 messages fautifs.
-7. **Qualité du code.** 110 tests, ruff, contrôles automatiques avant chaque enregistrement (pre-commit) et image Docker.
+7. **Qualité du code.** 111 tests, ruff, contrôles automatiques avant chaque enregistrement (pre-commit) et image Docker.
 
 ## Évaluation
 

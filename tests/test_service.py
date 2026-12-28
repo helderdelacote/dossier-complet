@@ -153,3 +153,11 @@ def test_les_donnees_survivent_au_redemarrage(service):
 def test_sans_cle_le_message_dit_quoi_faire():
     with pytest.raises(ModeleIndisponible, match="MODELE=simulation"):
         creer_modele(Settings(_env_file=None, modele="gemini-3.1-flash-lite", google_api_key=None))
+
+
+def test_la_liste_au_terminal_montre_la_suite_et_la_raison(service):
+    from dossier_complet import cli
+
+    texte = cli._lister()
+    assert len(texte.splitlines()) == 9
+    assert "D-004    David     3       humain    Déjà 3 relances" in texte

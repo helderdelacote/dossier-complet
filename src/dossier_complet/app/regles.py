@@ -30,6 +30,10 @@ def charger_catalogue() -> dict[str, dict[str, str]]:
     return yaml.safe_load((DONNEES / "catalogue.yaml").read_text(encoding="utf-8"))["pieces"]
 
 
+def _compter(nombre: int, un: str, plusieurs: str) -> str:
+    return f"{nombre} {un if nombre < 2 else plusieurs}"
+
+
 def decider(dossier: Dossier, aujourdhui: date) -> Decision:
     """Donne la suite d'un dossier. L'ordre des tests est l'ordre des priorités."""
     regles = charger_regles()
@@ -57,8 +61,11 @@ def decider(dossier: Dossier, aujourdhui: date) -> Decision:
     if dossier.derniere_relance:
         depuis = (aujourdhui - dossier.derniere_relance).days
         if depuis < regles.jours_entre_deux_relances:
-            return suite(Action.ATTENDRE, f"Dernière relance il y a {depuis} jours.")
-    return suite(Action.RELANCER, f"{len(dossier.manquantes)} pièces manquantes, {reste} jours avant la limite.")
+            return suite(Action.ATTENDRE, f"Dernière relance il y a {_compter(depuis, 'jour', 'jours')}.")
+    return suite(
+        Action.RELANCER,
+        f"{_compter(len(dossier.manquantes), 'pièce manquante', 'pièces manquantes')}, {_compter(reste, 'jour', 'jours')} avant la limite.",
+    )
 
 
 def date_promise(analyse: AnalyseReponse, dossier: Dossier, aujourdhui: date) -> date | None:
