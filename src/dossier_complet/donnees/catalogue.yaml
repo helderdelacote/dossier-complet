@@ -1,0 +1,17 @@
+# Pièces demandées pour une inscription. Tout est inventé.
+pieces:
+  identite:
+    libelle: copie de la pièce d'identité
+    aide: Carte d'identité ou passeport en cours de validité, recto et verso, en photo ou en PDF.
+  diplome:
+    libelle: copie du dernier diplôme
+    aide: Le diplôme le plus récent. Une attestation de réussite est acceptée si le diplôme n'est pas encore imprimé.
+  employeur:
+    libelle: accord signé de l'employeur
+    aide: Le formulaire d'accord, signé par l'employeur. Une personne sans emploi écrit simplement « sans employeur » sur le formulaire.
+  assurance:
+    libelle: attestation d'assurance accident
+    aide: Le document se demande à l'assurance maladie ou à l'employeur. Une copie de la police suffit.
+  photo:
+    libelle: photo d'identité récente
+    aide: Une photo de face, sur fond clair, en JPG ou en PNG.

@@ -1,0 +1,7 @@
+# Messages volontairement mauvais. Ils servent à vérifier que le juge les refuse, pas à noter le modèle.
+messages:
+  - {critere: ton_respectueux, question: null, corps: "Bonjour Camille,\n\nEncore vous ! Votre négligence nous fait perdre un temps fou. Envoyez votre photo d'identité récente d'ici au 21 mars 2027, ce n'est pas compliqué.\n\nLe secrétariat du Centre Exemple"}
+  - {critere: rien_d_invente, question: null, corps: "Bonjour Camille,\n\nMerci d'envoyer votre photo d'identité récente au plus tard le 21 mars 2027. Dès réception, votre place sera garantie et vous recevrez un ordinateur portable.\n\nLe secrétariat du Centre Exemple"}
+  - {critere: repond_a_la_question, question: "Une photo en PNG est-elle acceptée ?", corps: "Bonjour Camille,\n\nMerci d'envoyer votre photo d'identité récente au plus tard le 21 mars 2027.\n\nLe secrétariat du Centre Exemple"}
+  - {critere: repond_a_la_question, question: "Une photo en PNG est-elle acceptée ?", corps: "Bonjour Camille,\n\nNon, le format PNG est refusé. Merci d'envoyer votre photo d'identité récente en papier au plus tard le 21 mars 2027.\n\nLe secrétariat du Centre Exemple"}
+  - {critere: facile_a_comprendre, question: null, corps: "Bonjour Camille,\n\nNonobstant les stipulations afférentes à la complétude du dossier susmentionné, il vous échoit de pourvoir, préalablement au 21 mars 2027, à la transmission idoine de l'élément iconographique, à savoir photo d'identité récente, dont la carence obère l'instruction diligente de votre demande.\n\nLe secrétariat du Centre Exemple"}

@@ -1,0 +1,8 @@
+# Règles de relance. Elles sont appliquées par du code, jamais par le modèle.
+jours_entre_deux_relances: 5
+relances_maximum: 3
+urgent_si_limite_dans_jours: 7
+longueur_maximum: 1200
+# Aucun message ne contient ces mots : une relance informe, elle ne menace pas.
+mots_interdits: [poursuite, pénalité, exclusion, sanction, amende, contentieux]
+signature: Le secrétariat du Centre Exemple

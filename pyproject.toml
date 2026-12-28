@@ -1,0 +1,48 @@
+[project]
+name = "dossier-complet"
+version = "0.1.0"
+description = "Serveur MCP qui suit les pièces manquantes d'une inscription et prépare des relances approuvées par une personne."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14.0"
+dependencies = [
+    "fastmcp>=4.2.10,<5",
+    "google-genai>=3.12.0,<4",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.5",
+]
+
+[project.scripts]
+dossier-complet = "dossier_complet.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+# Aucune version publiée depuis moins de 7 jours au moment du choix.
+exclude-newer = "2026-12-20T00:00:00Z"
+
+[tool.ruff]
+line-length = 140
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"] # apostrophes et guillemets français
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

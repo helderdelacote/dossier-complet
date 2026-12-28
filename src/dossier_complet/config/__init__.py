@@ -1,0 +1,1 @@
+"""Réglages du serveur."""

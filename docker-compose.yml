@@ -1,0 +1,17 @@
+services:
+  serveur:
+    build: .
+    # Ouvert à cette machine seulement : le serveur n'a pas de connexion par compte.
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      MODELE: ${MODELE:-simulation}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+    volumes: ["donnees:/donnees"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  donnees: # la base SQLite survit à un redémarrage et à une nouvelle version

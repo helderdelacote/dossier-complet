@@ -1,0 +1,10 @@
+# Dossiers inventés. Les dates sont comptées en jours à partir du jour d'installation.
+dossiers:
+  - {id: D-001, prenom: Amira, nom: Exemple, formation: Bases de la vente, limite: 20, relances: 0, derniere_relance: null, manquantes: [identite, assurance], recues: [diplome, employeur, photo]}
+  - {id: D-002, prenom: Bastien, nom: Exemple, formation: Bases de la vente, limite: 5, relances: 1, derniere_relance: 6, manquantes: [employeur], recues: [identite, diplome, assurance, photo]}
+  - {id: D-003, prenom: Chloé, nom: Exemple, formation: Gestion de projet, limite: 18, relances: 1, derniere_relance: 2, manquantes: [diplome, photo], recues: [identite, employeur, assurance]}
+  - {id: D-004, prenom: David, nom: Exemple, formation: Gestion de projet, limite: 12, relances: 3, derniere_relance: 7, manquantes: [identite, diplome, employeur], recues: [assurance, photo]}
+  - {id: D-005, prenom: Elsa, nom: Exemple, formation: Bases de la vente, limite: 30, relances: 0, derniere_relance: null, manquantes: [], recues: [identite, diplome, employeur, assurance, photo]}
+  - {id: D-006, prenom: Farid, nom: Exemple, formation: Service au client, limite: -2, relances: 2, derniere_relance: 8, manquantes: [assurance], recues: [identite, diplome, employeur, photo]}
+  - {id: D-007, prenom: Greta, nom: Exemple, formation: Service au client, limite: 25, relances: 1, derniere_relance: 9, manquantes: [photo], recues: [identite, diplome, employeur, assurance]}
+  - {id: D-008, prenom: Hugo, nom: Exemple, formation: Gestion de projet, limite: 15, relances: 2, derniere_relance: 10, manquantes: [identite, assurance, photo], recues: [diplome, employeur]}

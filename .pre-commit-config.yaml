@@ -1,0 +1,15 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: cas
+        name: les 25 cas sont complets
+        entry: uv run python evaluations/evaluer.py --verifier-cas
+        language: system
+        pass_filenames: false
+        files: ^(evaluations|src)/
